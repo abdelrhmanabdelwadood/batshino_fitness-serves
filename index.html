@@ -93,7 +93,7 @@
   .hero{position:relative;padding:0;overflow:hidden;border-bottom:1px solid var(--line)}
   .hero-media{position:relative;min-height:88vh;display:flex;align-items:flex-end}
   .hero-media img{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;
     filter:grayscale(.15) contrast(1.05);
   }
   .hero-media::after{
@@ -146,6 +146,9 @@
   .result img{width:100%;height:auto;max-height:520px;object-fit:cover}
   .result .body{padding:14px 16px}
   .result .body p{margin:0;font-size:14.5px;color:#cfcfd6}
+  .result.wide{grid-column:1/-1}
+  .result.wide .zoom{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .result.wide img{max-height:none;height:auto;min-width:520px;width:100%;object-fit:contain;background:#0f0f11}
   .note{
     margin-top:14px;font-size:13px;color:var(--muted);border-right:3px solid var(--orange);
     padding:8px 12px;background:#101012;border-radius:0 10px 10px 0;
@@ -258,7 +261,17 @@
     .calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .sticky-cta{display:none}
     footer{padding-bottom:26px}
-    .hero-media{min-height:92vh}
+    .hero-media{min-height:min(780px,90vh)}
+    .hero-media img{width:min(44vw,560px);height:100%;inset:0 auto 0 0;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,#000 78%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,#000 78%,rgba(0,0,0,0) 100%)}
+    .hero-media::after{
+      background:
+        linear-gradient(90deg,rgba(11,11,12,.02) 0%,rgba(11,11,12,.28) 18%,rgba(11,11,12,.86) 40%,var(--bg) 54%),
+        linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,0) 16%,rgba(11,11,12,0) 62%,rgba(11,11,12,.92) 90%,var(--bg) 100%);
+    }
+    .hero-copy{max-width:680px;margin-left:auto;margin-right:max(24px,calc((100vw - 1120px)/2));padding:34px 0 40px}
+    .hero-copy h1{font-size:clamp(34px,3.6vw,46px)}
+    .hero-copy h1 br{display:none}
+    .hero-facts{grid-template-columns:1fr;gap:9px}
   }
   .calc-grid{display:grid;grid-template-columns:1fr;gap:16px}
   /* client video */
@@ -268,7 +281,14 @@
   .vid-head p{color:var(--muted);margin-top:8px;font-size:15px}
   .vid-card{position:relative;max-width:340px;margin:0 auto;border-radius:26px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
   .vid-card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;cursor:pointer}
-  .vid-bar{position:absolute;inset-inline:0;bottom:0;display:flex;align-items:center;gap:10px;padding:16px 14px 14px;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0))}
+  .vid-bar{position:absolute;inset-inline:0;bottom:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:16px 12px 12px;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0))}
+  .vid-big{position:absolute;inset:0;margin:auto;width:74px;height:74px;border:0;border-radius:50%;cursor:pointer;background:rgba(255,106,0,.94);color:#0b0b0d;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s ease}
+  .vid-big svg{width:30px;height:30px}
+  .vid-card.is-paused .vid-big{opacity:1;pointer-events:auto}
+  .vid-card.vid-failed video,.vid-card.vid-failed .vid-bar,.vid-card.vid-failed .vid-big{display:none}
+  .vid-fallback{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:48px 22px;text-align:center;color:#cfcfd6;font-size:14px;line-height:1.7}
+  .vid-fallback a{color:var(--orange);font-weight:700}
+  .vid-fb{color:#fff;opacity:.8;text-decoration:none;font-size:12px;font-weight:600;margin-inline-start:auto;padding-inline-end:4px}
   .vid-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:10px 15px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .vid-btn svg{width:17px;height:17px;flex:none}
   .vid-btn:active{transform:scale(.97)}
@@ -316,7 +336,7 @@
       <a href="#calc">الحاسبات</a>
       <a href="#faq">أسئلة</a>
     </nav>
-    <a class="btn btn-wa nav-cta" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D8%A7%D9%8A%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86">واتساب</a>
+    <a class="btn btn-wa nav-cta" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D9%8A%D9%83%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86">واتساب</a>
     <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false">☰</button>
   </div>
   <div class="mobile-menu" id="mmenu">
@@ -337,13 +357,13 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-media">
-      <img decoding="async" width="900" height="900" src="images/about.jpg" alt="عبدالرحمن عبدالودود — كابتن الباتشينو" fetchpriority="high">
+      <img decoding="async" width="520" height="900" src="images/hero.jpg" alt="عبدالرحمن عبدالودود — كابتن الباتشينو" fetchpriority="high">
       <div class="hero-copy">
         <span class="kicker">كابتن الباتشينو · عبدالرحمن عبدالودود</span>
         <h1>تدريب أونلاين مبني على العلم،<br><span class="accent">ومتابعة حقيقية كل يوم.</span></h1>
         <p class="lead">برنامج تدريب وتغذية مخصص ليك انت، مع تعديل مستمر على واتساب. مش ملف جاهز وخلاص.</p>
         <div class="btns">
-          <a class="btn btn-wa" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D8%A7%D9%8A%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B9%D8%A7%D9%83">كلّمني على واتساب</a>
+          <a class="btn btn-wa" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D9%8A%D9%83%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B9%D8%A7%D9%83">كلّمني على واتساب</a>
           <a class="btn btn-ghost" href="#packages">شوف الباقات</a>
         </div>
         <div class="hero-facts">
@@ -361,14 +381,25 @@
       <div class="vid-head">
         <span class="kicker">من الجيم</span>
         <h2>ناس بتتدرب معايا</h2>
-        <p>فيديو من تدريبات العملاء. دوس على الفيديو تسمع الصوت.</p>
+        <p>فيديو من تدريبات العملاء. بيشتغل لما تقرّب منه، وتقدر توقفه وتشغّله وقت ما تحب.</p>
       </div>
       <div class="vid-card">
-        <video id="clientVideo" muted loop playsinline autoplay preload="metadata" poster="images/video-poster.jpg" aria-label="فيديو من تدريبات العملاء في الجيم">
+        <video id="clientVideo" muted loop playsinline preload="metadata" poster="images/video-poster.jpg" aria-label="فيديو من تدريبات العملاء في الجيم">
           <source src="video/clients.mp4" type="video/mp4">
           <a href="https://www.facebook.com/share/r/1KyVgR3mvx/" target="_blank" rel="noopener">شوف الفيديو على فيسبوك</a>
         </video>
+        <button class="vid-big" id="vidBig" type="button" aria-label="تشغيل الفيديو">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+        </button>
+        <div class="vid-fallback" id="vidFallback" hidden>
+          <p>الفيديو مش بيتحمّل عندك.</p>
+          <a href="https://www.facebook.com/share/r/1KyVgR3mvx/" target="_blank" rel="noopener">شوف الفيديو على فيسبوك</a>
+        </div>
         <div class="vid-bar">
+          <button class="vid-btn" id="vidPlay" type="button" aria-pressed="false" aria-label="تشغيل الفيديو">
+            <span id="vidPlayIcon" class="vid-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <span id="vidPlayLabel">تشغيل</span>
+          </button>
           <button class="vid-btn" id="vidSound" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
             <span id="vidSoundLabel">سمّع الصوت</span>
@@ -416,11 +447,11 @@
       </div>
       <div class="journey-grid">
         <figure>
-          <img decoding="async" width="720" height="900" loading="lazy" src="images/me-2019.jpg" alt="عبدالرحمن عبدالودود سنة 2019">
+          <img decoding="async" width="848" height="1060" loading="lazy" src="images/me-2019.jpg" alt="عبدالرحمن عبدالودود سنة 2019">
           <figcaption><b>2019</b><span>أول ما بدأت</span></figcaption>
         </figure>
         <figure>
-          <img decoding="async" width="720" height="900" loading="lazy" src="images/me-now.jpg" alt="عبدالرحمن عبدالودود سنة 2024">
+          <img decoding="async" width="871" height="1089" loading="lazy" src="images/me-now.jpg" alt="عبدالرحمن عبدالودود سنة 2024">
           <figcaption><b>2024</b><span>بعد 5 سنين</span></figcaption>
         </figure>
       </div>
@@ -469,6 +500,12 @@
       <h2>شغل حقيقي مع عملاء</h2>
       <p class="lead" style="margin-bottom:26px">دي صور من تدريباتي مع عملاء اشتغلت معاهم فعلاً.</p>
       <div class="results-grid">
+        <figure class="result wide" style="margin:0">
+          <div class="zoom"><img decoding="async" width="1344" height="768" loading="lazy" src="images/result-month.jpg" alt="نتيجة عميل بعد شهر واحد: الوزن من 124 لـ 119 كجم"></div>
+          <figcaption class="body">
+            <p>شهر واحد: الوزن من 124 لـ 119 كجم، الوسط من 106 لـ 99، البطن والجوانب من 138 لـ 129.</p>
+          </figcaption>
+        </figure>
         <figure class="result" style="margin:0">
           <img decoding="async" width="900" height="1196" loading="lazy" src="images/client-1.jpg" alt="عميل بعد شهرين تدريب">
           <figcaption class="body">
@@ -530,7 +567,7 @@
             <li>تعديل البرنامج</li>
             <li>تقييم شهري للتقدم</li>
           </ul>
-          <a class="btn btn-primary" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D8%A7%D9%8A%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A3%20%D8%B4%D9%87%D9%88%D8%B1%20%281500%20%D8%AC%D9%86%D9%8A%D9%87%29">اشترك — 3 شهور</a>
+          <a class="btn btn-primary" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D9%8A%D9%83%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A3%20%D8%B4%D9%87%D9%88%D8%B1%20%281500%20%D8%AC%D9%86%D9%8A%D9%87%29">اشترك — 3 شهور</a>
         </div>
 
         <div class="pack pop">
@@ -545,7 +582,7 @@
             <li>تعديل البرنامج</li>
             <li>تقييم شهري للتقدم</li>
           </ul>
-          <a class="btn btn-primary" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D8%A7%D9%8A%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A6%20%D8%B4%D9%87%D9%88%D8%B1%20%282700%20%D8%AC%D9%86%D9%8A%D9%87%29">اشترك — 6 شهور</a>
+          <a class="btn btn-primary" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D9%8A%D9%83%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A6%20%D8%B4%D9%87%D9%88%D8%B1%20%282700%20%D8%AC%D9%86%D9%8A%D9%87%29">اشترك — 6 شهور</a>
         </div>
 
         <div class="pack">
@@ -559,7 +596,7 @@
             <li>تعديل البرنامج</li>
             <li>تقييم شهري للتقدم</li>
           </ul>
-          <a class="btn btn-ghost" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D8%A7%D9%8A%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A1%D9%A2%20%D8%B4%D9%87%D8%B1%20%285000%20%D8%AC%D9%86%D9%8A%D9%87%29">اشترك — 12 شهر</a>
+          <a class="btn btn-ghost" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D9%8A%D9%83%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%A1%D9%A2%20%D8%B4%D9%87%D8%B1%20%285000%20%D8%AC%D9%86%D9%8A%D9%87%29">اشترك — 12 شهر</a>
         </div>
 
       </div>
@@ -672,7 +709,7 @@
       <span class="kicker">تواصل</span>
       <h2>ابدأ من هنا</h2>
       <p class="lead" style="margin-bottom:24px">ابعتلي على واتساب وقولي هدفك ومستواك، وأنا أرد عليك.</p>
-      <a class="btn btn-wa" style="width:100%;max-width:420px;margin-bottom:20px" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D8%A7%D9%8A%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B9%D8%A7%D9%83">كلّمني على واتساب</a>
+      <a class="btn btn-wa" style="width:100%;max-width:420px;margin-bottom:20px" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D9%8A%D9%83%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B9%D8%A7%D9%83">كلّمني على واتساب</a>
       <div class="contact-grid">
         <a class="contact-item" href="https://wa.me/201507696252">
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>واتساب</b><small>+20 150 769 6252</small></div>
@@ -701,7 +738,7 @@
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-wa" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D8%A7%D9%8A%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B9%D8%A7%D9%83">كلّمني على واتساب</a>
+  <a class="btn btn-wa" href="https://wa.me/201507696252?text=%D8%A7%D8%B2%D9%8A%D9%83%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%85%D8%B9%D8%A7%D9%83">كلّمني على واتساب</a>
   <a class="btn btn-ghost" href="#packages">الباقات</a>
 </div>
 
@@ -789,22 +826,75 @@ function calcSupp(){
   show('s-out', html);
 }
 
-// client video: muted autoplay loop, tap for sound
+// client video: muted by default, plays only while in view, manual pause wins
 (function(){
-  var v=document.getElementById('clientVideo'), b=document.getElementById('vidSound'), l=document.getElementById('vidSoundLabel');
-  if(!v||!b||!l) return;
-  function label(){ l.textContent = v.muted ? 'سمّع الصوت' : 'اكتم الصوت'; b.setAttribute('aria-pressed', v.muted ? 'false' : 'true'); }
-  function toggle(){
-    if(v.muted){ v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-    else { v.muted=true; }
-    label();
+  var v=document.getElementById('clientVideo');
+  if(!v) return;
+  var card=v.closest('.vid-card');
+  var pb=document.getElementById('vidPlay'), pl=document.getElementById('vidPlayLabel'), pi=document.getElementById('vidPlayIcon');
+  var sb=document.getElementById('vidSound'), sl=document.getElementById('vidSoundLabel');
+  var bb=document.getElementById('vidBig'), fb=document.getElementById('vidFallback');
+  var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+  var ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  var userPaused=false, failed=false;
+
+  function playing(){ return !v.paused && !v.ended && v.readyState > 2; }
+  function sync(){
+    var on=playing();
+    if(pi) pi.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+    if(pl) pl.textContent = on ? 'إيقاف' : 'تشغيل';
+    if(pb){ pb.setAttribute('aria-pressed', on?'true':'false'); pb.setAttribute('aria-label', on?'إيقاف الفيديو':'تشغيل الفيديو'); }
+    if(card) card.classList.toggle('is-paused', !on);
+    if(sl) sl.textContent = v.muted ? 'سمّع الصوت' : 'اكتم الصوت';
+    if(sb) sb.setAttribute('aria-pressed', v.muted?'false':'true');
   }
-  b.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
-  v.addEventListener('click', toggle);
-  v.addEventListener('volumechange', label);
-  var a=v.play(); if(a&&a.catch) a.catch(function(){});
-  label();
+  function tryPlay(){
+    if(failed) return;
+    var p=v.play();
+    if(p && p.catch) p.catch(function(){ userPaused=true; sync(); });
+  }
+  function toggle(){
+    if(playing()){ userPaused=true; v.pause(); }
+    else { userPaused=false; tryPlay(); }
+  }
+  if(pb) pb.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+  if(bb) bb.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+  v.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+  if(sb) sb.addEventListener('click', function(e){
+    e.stopPropagation();
+    v.muted = !v.muted;
+    if(!v.muted && !playing()){ userPaused=false; tryPlay(); }
+    sync();
+  });
+  v.addEventListener('volumechange', sync);
+  v.addEventListener('play', sync);
+  v.addEventListener('pause', sync);
+  v.addEventListener('loadeddata', sync);
+  v.addEventListener('error', function(){
+    failed=true;
+    if(card) card.classList.add('vid-failed');
+    if(fb) fb.hidden=false;
+    sync();
+  });
+  var src=v.querySelector('source');
+  if(src) src.addEventListener('error', function(){
+    failed=true;
+    if(card) card.classList.add('vid-failed');
+    if(fb) fb.hidden=false;
+    sync();
+  });
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting && en.intersectionRatio >= 0.6){ if(!userPaused && !failed) tryPlay(); }
+        else if(!en.isIntersecting){ if(playing()) v.pause(); }
+      });
+    },{threshold:[0,0.6]});
+    io.observe(v);
+  }
+  sync();
 })();
 </script>
 </body>
-  </html>
+</html>
