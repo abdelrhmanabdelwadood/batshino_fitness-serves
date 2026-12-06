@@ -151,8 +151,11 @@
   .result.wide .zoom{overflow-x:auto;-webkit-overflow-scrolling:touch;direction:ltr}
   .result.wide img{max-height:none;height:auto;min-width:520px;width:100%;object-fit:contain;background:#0f0f11}
   .result.pair{grid-column:1/-1}
-  .result.pair .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;padding:8px;background:#0f0f11}
-  .result.pair .pair-grid img{width:100%;height:auto;max-height:none;object-fit:contain;border-radius:8px}
+  .result.pair .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#0f0f11;direction:ltr}
+  .result.pair .pair-item{margin:0;background:#000;border:1px solid #1e1e24;border-radius:12px;overflow:hidden}
+  .result.pair .pair-item img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;max-height:none;border-radius:0}
+  .result.pair .pair-label{display:block;padding:7px 6px 9px;text-align:center;font-size:12px;line-height:1.35;color:#a9a9b4;background:#0b0b0c;border-top:1px solid #1d1d22}
+  .result.pair .pair-label b{display:block;color:#fff;font-weight:700;font-size:13.5px;margin-top:1px}
   .note{
     margin-top:14px;font-size:13px;color:var(--muted);border-right:3px solid var(--orange);
     padding:8px 12px;background:#101012;border-radius:0 10px 10px 0;
@@ -515,11 +518,17 @@
         </figure>
         <figure class="result pair" style="margin:0">
           <div class="pair-grid">
-            <img decoding="async" width="1280" height="963" loading="lazy" src="images/result-scale-before.jpg" alt="قراءة الميزان قبل: 131.05 كجم">
-            <img decoding="async" width="1280" height="720" loading="lazy" src="images/result-scale-after.jpg" alt="قراءة الميزان بعد: 123.00 كجم">
+            <div class="pair-item">
+              <img decoding="async" width="800" height="400" loading="lazy" src="images/scale-before.jpg" alt="قراءة الميزان قبل: 131.05 كجم">
+              <span class="pair-label">قبل<b>131.05 كجم</b></span>
+            </div>
+            <div class="pair-item">
+              <img decoding="async" width="1000" height="500" loading="lazy" src="images/scale-after.jpg" alt="قراءة الميزان بعد: 123.50 كجم">
+              <span class="pair-label">بعد<b>123.50 كجم</b></span>
+            </div>
           </div>
           <figcaption class="body">
-            <p>8 كيلو في شهر ونصف.</p>
+            <p>7 كيلو ونص في شهر ونص.</p>
           </figcaption>
         </figure>
         <figure class="result" style="margin:0">
