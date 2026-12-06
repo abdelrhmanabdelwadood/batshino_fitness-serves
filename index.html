@@ -149,6 +149,9 @@
   .result.wide{grid-column:1/-1}
   .result.wide .zoom{overflow-x:auto;-webkit-overflow-scrolling:touch;direction:ltr}
   .result.wide img{max-height:none;height:auto;min-width:520px;width:100%;object-fit:contain;background:#0f0f11}
+  .result.pair{grid-column:1/-1}
+  .result.pair .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;padding:8px;background:#0f0f11}
+  .result.pair .pair-grid img{width:100%;height:auto;max-height:none;object-fit:contain;border-radius:8px}
   .note{
     margin-top:14px;font-size:13px;color:var(--muted);border-right:3px solid var(--orange);
     padding:8px 12px;background:#101012;border-radius:0 10px 10px 0;
@@ -414,7 +417,7 @@
   <section id="about">
     <div class="wrap about-grid">
       <div class="about-photo">
-        <img decoding="async" width="716" height="654" loading="lazy" src="images/portrait.jpg" alt="عبدالرحمن عبدالودود — كابتن الباتشينو">
+        <img decoding="async" width="1024" height="936" loading="lazy" src="images/portrait.jpg" alt="عبدالرحمن عبدالودود — كابتن الباتشينو">
       </div>
       <div>
         <span class="kicker">عني</span>
@@ -504,6 +507,15 @@
           <div class="zoom"><img decoding="async" width="1344" height="768" loading="lazy" src="images/result-month.jpg" alt="نتيجة عميل بعد شهر واحد: الوزن من 124 لـ 119 كجم"></div>
           <figcaption class="body">
             <p>شهر واحد: الوزن من 124 لـ 119 كجم، الوسط من 106 لـ 99، البطن والجوانب من 138 لـ 129.</p>
+          </figcaption>
+        </figure>
+        <figure class="result pair" style="margin:0">
+          <div class="pair-grid">
+            <img decoding="async" width="1280" height="963" loading="lazy" src="images/result-scale-before.jpg" alt="قراءة الميزان قبل: 131.05 كجم">
+            <img decoding="async" width="1280" height="720" loading="lazy" src="images/result-scale-after.jpg" alt="قراءة الميزان بعد: 123.00 كجم">
+          </div>
+          <figcaption class="body">
+            <p>8 كيلو في شهر ونصف.</p>
           </figcaption>
         </figure>
         <figure class="result" style="margin:0">
